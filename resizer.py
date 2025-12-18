@@ -1,27 +1,17 @@
 from PIL import Image
 import os
 
-def resize_image(input_path, output_path, size=(800, 600), quality=85):
-    try:
-        img = Image.open(input_path)
-        img = img.resize(size, Image.LANCZOS)  # High-quality resampling
-        img.save(output_path, quality=quality)
-        print(f"Resized {input_path} to {output_path}")
-    except Exception as e:
-        print(f"Error resizing {input_path}: {e}")
+input_dir = 'input'
+output_dir = 'output'
+new_size = (800, 600)  # change if you want
 
-def batch_resize(input_dir, output_dir, size=(800, 600)):
-    if not os.path.exists(output_dir):
-        os.makedirs(output_dir)
-    for filename in os.listdir(input_dir):
-        if filename.lower().endswith(('.jpg', '.jpeg', '.png')):
-            input_path = os.path.join(input_dir, filename)
-            output_path = os.path.join(output_dir, filename)
-            resize_image(input_path, output_path, size)
+if not os.path.exists(output_dir):
+    os.mkdir(output_dir)
 
-if __name__ == "__main__":
-    input_dir = input("Input directory: ")
-    output_dir = input("Output directory: ")
-    width = int(input("Width: "))
-    height = int(input("Height: "))
-    batch_resize(input_dir, output_dir, (width, height))
+for filename in os.listdir(input_dir):
+    if filename.endswith(('.png', '.jpg', '.jpeg')):
+        img = Image.open(os.path.join(input_dir, filename))
+        img = img.resize(new_size)
+        img.save(os.path.join(output_dir, filename))
+        print("resized", filename)
+print("done")
